@@ -1,7 +1,7 @@
 # raftkv — Raft consensus from scratch ⚖️
 
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/chaos%20tests-7%20passing-brightgreen)
+[![CI](https://github.com/dranxer/raftkv/actions/workflows/ci.yml/badge.svg)](https://github.com/dranxer/raftkv/actions/workflows/ci.yml)
 ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
