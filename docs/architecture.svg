@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <rect width="860" height="400" rx="10" fill="#0d1117"/>
+  <text x="30" y="42" fill="#e6e9ef" font-size="19" font-weight="700" font-family="system-ui,sans-serif">raftkv — replicated state machine</text>
+  <text x="30" y="64" fill="#8b93a1" font-size="12.5">Clients talk only to the leader; it replicates its log to followers; a majority commits.</text>
+
+  <!-- client -->
+  <rect x="30" y="92" width="120" height="40" rx="8" fill="#161c28" stroke="#5cc8d8"/>
+  <text x="90" y="117" fill="#5cc8d8" font-size="13" text-anchor="middle">client</text>
+
+  <!-- leader -->
+  <rect x="360" y="86" width="150" height="52" rx="8" fill="#161c28" stroke="#e9a23b" stroke-width="2"/>
+  <text x="435" y="108" fill="#e9a23b" font-size="14" font-weight="700" text-anchor="middle">LEADER</text>
+  <text x="435" y="126" fill="#8b93a1" font-size="11" text-anchor="middle">term T · log[]</text>
+
+  <!-- followers -->
+  <g font-size="13">
+    <rect x="200" y="230" width="150" height="48" rx="8" fill="#161c28" stroke="#7bc67b"/>
+    <text x="275" y="252" fill="#7bc67b" text-anchor="middle" font-weight="700">follower</text>
+    <text x="275" y="269" fill="#8b93a1" font-size="11" text-anchor="middle">copies log</text>
+
+    <rect x="520" y="230" width="150" height="48" rx="8" fill="#161c28" stroke="#7bc67b"/>
+    <text x="595" y="252" fill="#7bc67b" text-anchor="middle" font-weight="700">follower</text>
+    <text x="595" y="269" fill="#8b93a1" font-size="11" text-anchor="middle">copies log</text>
+
+    <rect x="700" y="230" width="130" height="48" rx="8" fill="#0d1117" stroke="#e06c6c" stroke-dasharray="4 3"/>
+    <text x="765" y="252" fill="#e06c6c" text-anchor="middle" font-weight="700">partitioned</text>
+    <text x="765" y="269" fill="#8b93a1" font-size="11" text-anchor="middle">can't commit</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#41505f" stroke-width="1.6" fill="none">
+    <path d="M150 112 H360" marker-end="url(#a)"/>
+    <path d="M410 138 L285 230" marker-end="url(#a)"/>
+    <path d="M460 138 L585 230" marker-end="url(#a)"/>
+  </g>
+  <text x="240" y="180" fill="#8b93a1" font-size="11">AppendEntries</text>
+  <text x="470" y="180" fill="#8b93a1" font-size="11">AppendEntries</text>
+
+  <!-- footer notes -->
+  <g font-size="12.5">
+    <rect x="30" y="316" width="800" height="58" rx="8" fill="#12151c" stroke="#20262f"/>
+    <text x="46" y="340" fill="#c7ccd6">Safety: ≤1 leader/term (majority vote) · log-matching check · commit only current-term entries</text>
+    <text x="46" y="360" fill="#8b93a1">Persistence: term / votedFor / log fsynced before replying · Snapshots compact the log (InstallSnapshot)</text>
+  </g>
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8" fill="#41505f"/></marker></defs>
+</svg>

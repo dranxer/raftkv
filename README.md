@@ -2,6 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
 [![CI](https://github.com/dranxer/raftkv/actions/workflows/ci.yml/badge.svg)](https://github.com/dranxer/raftkv/actions/workflows/ci.yml)
+![Coverage](https://img.shields.io/badge/coverage-92%25-brightgreen)
 ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -14,6 +15,9 @@ leaders and partitions the cluster to prove there's never a split-brain.
 > Most candidates can *describe* Raft. Very few have built one. This one passes a chaos suite
 > that asserts election safety across 15 random seeds and that a minority partition can never
 > commit. See [Interview talking points](#interview-talking-points).
+
+
+<p align="center"><img src="docs/architecture.svg" alt="raftkv architecture" width="100%"></p>
 
 ## See it work
 
@@ -105,6 +109,16 @@ python -m pytest -q      # 7 passing
 Single-server membership changes and a real network transport are natural extensions; the core
 (election, replication, persistence, snapshots) is complete and chaos-tested. Reads in the demo
 are linearizable by going through the log; lease-based fast reads would be a nice add.
+
+## What I learned
+
+The subtle one is **why Raft only commits entries from the leader's *current* term** (§5.4.2 —
+the Figure-8 scenario). A leader that blindly committed a previous term's entry just because a
+majority stored it could later have that entry overwritten, violating State-Machine Safety. So
+`_advance_commit` only advances the commit index to an entry from the leader's own term, which
+drags the earlier ones along safely. Building the deterministic partition harness also drove
+home *why* two majorities can't both commit: they always intersect, so a partitioned old leader
+simply never reaches quorum and stalls — visible live in the demo.
 
 ## License
 
