@@ -7,6 +7,8 @@ It elects a leader, replicates writes, kills the leader to force a re-election, 
 partitions the network to show the minority side stall while the majority keeps committing —
 and finally heals the split and watches every node converge.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # run from repo root: python scripts/<name>.py
 import sys
 
 from raftkv.cluster import Cluster
